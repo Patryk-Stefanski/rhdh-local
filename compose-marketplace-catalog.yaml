@@ -1,0 +1,9 @@
+# Compose override for testing marketplace catalog from RHDH repo
+services:
+  rhdh:
+    ports:
+      - "7007:7007"
+      - "127.0.0.1:9230:9229"  # Use 9230 instead of 9229 to avoid conflict with OrbStack
+    volumes:
+      # Mount marketplace catalog from RHDH repo
+      - /Users/pstefans/GitHub/redhat-developer/rhdh/catalog-entities/marketplace:/opt/app-root/src/marketplace:Z
